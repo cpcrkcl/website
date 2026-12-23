@@ -1,169 +1,658 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christopher Rego</title>
-  <meta name="description" content="Christopher Rego, psychology student at The Ohio State University working toward a master's in political science." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christopher Rego</title>
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Christopher Rego, psychology student at The Ohio State University working toward a master's in political science.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%235a2fe6'/><ellipse cx='16' cy='17' rx='10' ry='9' fill='%23ffe6cc'/><circle cx='12.5' cy='17' r='2' fill='%231b1642'/><circle cx='19.5' cy='17' r='2' fill='%231b1642'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1642;--sun:#ffc81f;--grape:#5a2fe6;--scarlet:#c9142f;--sky:#45b6ff;--tomato:#ff5a36;--pink:#ffa3cf;--leaf:#1fb872;--lilac:#bda8ff;--gut:clamp(16px,4.4vw,76px);--dim:#b4b4bd;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:500 1.1875rem/1.5 "Epilogue","Helvetica Neue",Arial,sans-serif;color:#fff;background:#000;overflow-x:clip}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.09em}
+:focus-visible{outline:4px solid #fff;outline-offset:4px;border-radius:8px}
+.skip{position:absolute;left:16px;top:-90px;z-index:30;background:#fff;color:#000;padding:12px 18px;border-radius:12px}.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+h1,h2{font-weight:900;letter-spacing:-.065em;line-height:.88}
+h2{font-size:clamp(3.1rem,8.1vw,8rem);text-wrap:balance}
+.float h2{font-size:clamp(3.1rem,7vw,7.1rem)}
+h3{font-weight:900;font-size:1.5rem;letter-spacing:-.035em;line-height:1.08}
+.band{position:relative;background:#000;overflow:clip;--st:44px}
+.band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--st);background:var(--b)}
+.band>canvas{position:absolute;left:0;top:0;pointer-events:none;z-index:1}
+.in{position:relative;z-index:2;max-width:1640px;margin-inline:auto;padding-inline:var(--gut)}
+.big{font-size:clamp(1.3rem,1.75vw,1.7rem);line-height:1.36;letter-spacing:-.015em}
+.grabbing,.grabbing *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}.can{cursor:grab}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:inherit;font-weight:700;font-size:1.0625rem;line-height:1.2;color:#000;background:#fff;border:2px solid #fff;border-radius:14px;padding:17px 22px 14px;min-height:52px;text-decoration:none;cursor:pointer;transition:transform .14s}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:translateY(1px) scale(.98)}
+.btn.w{background:#000;color:#fff;border-color:#6c6c76}.btn.w:hover{border-color:#fff}
+
+/* hero */
+.hero{--b:var(--sun);--st:52px;min-height:max(660px,100svh);display:flex;flex-direction:column}
+nav{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;padding-block:22px 0;width:100%;font-weight:700;font-size:1rem}
+nav a{text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline}
+nav ul{display:flex;gap:clamp(13px,2.2vw,32px);list-style:none}
+h1{font-size:min(15.9vw,25svh,17rem);margin-top:clamp(14px,3.4svh,44px);margin-left:-.05em;width:100%}
+h1 span{display:block}
+.h1b{font-weight:900;letter-spacing:-.065em;line-height:.88;font-size:min(15.9vw,25svh,17rem);margin-left:-.05em}
+.herorow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:start}
+.ledebox{max-width:37em;padding-top:max(.6em,2.5vw)}
+.ledebox p{font-size:clamp(1.1rem,1.5vw,1.42rem);line-height:1.36;font-weight:500;letter-spacing:-.012em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.route{flex:1;min-height:clamp(290px,41svh,430px)}
+
+/* floats: a slot is where a team of carriers comes to a stop */
+.slot{position:relative;width:100%}
+.slot button{position:absolute;inset:0;background:none;border:0;opacity:0;pointer-events:none}
+.slot button:focus-visible{opacity:1;pointer-events:auto;color:transparent}
+.float{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(20px,4vw,80px);align-items:end;padding-top:clamp(64px,8vw,130px);min-height:min(860px,96svh)}
+.float .txt{align-self:center;padding-bottom:clamp(120px,13vw,190px)}
+.float .txt h2{margin-bottom:.42em}
+.float .txt p{max-width:34em}.float p+p{margin-top:.95em;color:var(--dim)}
+.float .slot{height:clamp(420px,46vw,690px);margin-bottom:8px}
+.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}.flip .slot{order:-1}
+.about{--b:var(--grape)}
+.osu{--b:var(--scarlet)}
+.lib{--b:var(--sky)}
+dl.two{margin-top:1.1em;display:grid;gap:1.1em}dl.two dt{font-weight:900;font-size:1.4rem;letter-spacing:-.03em;line-height:1.15}dl.two dd{max-width:33em;color:var(--dim);margin-top:.15em}
+
+/* jobs */
+.jobs{--b:var(--pink);--st:0px;padding-block:clamp(64px,8vw,120px) clamp(56px,6vw,100px)}
+.jobs ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.6vw,46px);margin-top:20px}
+.jobs .slot{height:clamp(260px,25vw,380px);margin-bottom:38px}
+.jobs li p{font-size:1.0625rem;line-height:1.45;margin-top:.5em}.jobs li p{color:var(--dim)}.jobs li .when{font-weight:700;color:#fff}
+
+/* courses */
+.courses{--b:var(--leaf);--st:0px;padding-top:clamp(64px,8vw,120px)}
+.lane{height:clamp(280px,25vw,350px);margin-top:10px}
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:34px clamp(18px,2.6vw,46px);padding-block:44px clamp(60px,7vw,110px)}
+.groups ul{list-style:none;margin-top:14px}.groups li{padding:9px 0;line-height:1.3;font-size:1.0625rem;font-weight:700}.groups li span{display:block;font-weight:500;font-size:.95rem;color:var(--dim)}
+
+/* skills */
+.skills{--b:var(--lilac);padding-top:clamp(64px,8vw,120px)}
+.skills h2{font-size:clamp(2.35rem,5.5vw,5.6rem);line-height:.98;letter-spacing:-.055em;text-wrap:pretty}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}.four .slot{height:clamp(270px,25vw,380px);margin-bottom:8px}
+
+/* contact */
+.contact{--b:var(--sun);--st:52px;padding-top:clamp(64px,8vw,120px)}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(28px,6vw,110px);margin-top:36px;align-items:start}.cg form{grid-row:1/3;grid-column:2}.cg .slot{align-self:end}
+.cg .links{display:grid;justify-items:start;gap:6px;margin-top:22px;font-weight:700;font-size:1.25rem}
+.cg .slot{height:clamp(330px,30vw,440px);margin-bottom:8px}
+form{padding-bottom:110px;align-self:start}
+label{display:block;font-weight:700;margin:0 0 6px}
+input,textarea{display:block;width:100%;font:inherit;color:#fff;background:#101013;border:2px solid #777782;border-radius:14px;padding:13px 15px 10px;margin-bottom:18px;min-height:54px}
+input:focus,textarea:focus{border-color:#fff}
+textarea{min-height:140px;resize:vertical}
+.btn:disabled{opacity:.65;cursor:wait}
+.status{margin-top:14px;font-weight:700;min-height:1.5em}
+footer{background:#000}footer .in{display:flex;justify-content:space-between;gap:16px;padding-block:22px 19px;font-size:1rem}
+
+dialog{border:0;border-radius:30px;margin:auto;width:min(720px,calc(100% - 32px));color:#fff;background:#17171b;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+.sh{display:grid;grid-template-columns:200px 1fr;gap:30px;padding:36px;align-items:center}
+.sh svg{width:100%;height:auto;max-height:230px;transform:rotate(-7deg);overflow:visible}
+.sh h3{font-size:2.1rem;line-height:1;letter-spacing:-.05em;margin-bottom:12px}.sh .acts .btn{padding-block:15px 12px}
+
+@media(max-width:860px){
+  .hero{min-height:min(max(660px,100svh),820px)}
+  .float,.flip{grid-template-columns:minmax(0,1fr);min-height:0;gap:0}.flip .slot{order:1}
+  .float .txt{padding-bottom:12px}.float .slot{height:clamp(330px,92vw,560px)}
+  .cg{grid-template-columns:minmax(0,1fr)}
+  .jobs ul,.four{grid-template-columns:1fr 1fr}.groups{grid-template-columns:1fr 1fr}
+  .cg form{grid-row:auto;grid-column:auto;padding-bottom:0}
+  .jobs .slot{height:215px;margin-bottom:28px}.four .slot{height:225px}
+}
+@media(max-width:600px){
+  body{font-size:1.0625rem}
+  nav .me{display:none}nav ul{width:100%;justify-content:space-between}
+  h1{font-size:16.6vw}.h1b{font-size:25vw;margin-bottom:.06em}
+  .herorow{display:block}.ledebox p{font-size:1.09rem;line-height:1.36}
+  .hero{min-height:max(660px,100svh);--st:38px}.route{min-height:250px}
+  .acts .btn{flex:1 1 auto;padding-inline:14px}
+  .jobs ul{gap:34px 18px}.jobs h3{font-size:1.25rem}.jobs li p{font-size:1rem}
+  .groups{gap:28px 18px}.groups li{font-size:1rem}
+  .lane{height:236px}
+  .sh{grid-template-columns:1fr;padding:26px;gap:18px}.sh svg{max-height:140px;width:auto;max-width:60%}
+}
+@media(max-width:350px){nav{font-size:.86rem}h1{font-size:15.8vw}.cg .links{font-size:1.05rem}.groups{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#about">Skip to content</a>
+<a class="skip" href="#about">Skip to content</a>
+<svg class="defs" aria-hidden="true" focusable="false">
+<defs>
+  <filter id="clay" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="-5" dy="-10"/><feGaussianBlur stdDeviation="6"/><feComposite in2="SourceAlpha" operator="in" result="da"/>
+    <feFlood flood-color="#12001c" flood-opacity=".5"/><feComposite in2="da" operator="in" result="dark"/>
+    <feOffset in="inv" dx="4" dy="6"/><feGaussianBlur stdDeviation="2.6"/><feComposite in2="SourceAlpha" operator="in" result="la"/>
+    <feFlood flood-color="#fff" flood-opacity=".68"/><feComposite in2="la" operator="in" result="light"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dark"/><feMergeNode in="light"/></feMerge>
+  </filter>
+  <filter id="clayS" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="-2" dy="-4"/><feGaussianBlur stdDeviation="2.2"/><feComposite in2="SourceAlpha" operator="in" result="da"/>
+    <feFlood flood-color="#12001c" flood-opacity=".45"/><feComposite in2="da" operator="in" result="dark"/>
+    <feOffset in="inv" dx="1.6" dy="2.4"/><feGaussianBlur stdDeviation="1.1"/><feComposite in2="SourceAlpha" operator="in" result="la"/>
+    <feFlood flood-color="#fff" flood-opacity=".7"/><feComposite in2="la" operator="in" result="light"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dark"/><feMergeNode in="light"/></feMerge>
+  </filter>
+  <linearGradient id="gRed" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#ff5a5f"/><stop offset="1" stop-color="#cf1330"/></linearGradient>
+  <linearGradient id="gPink" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#ffb0c8"/><stop offset="1" stop-color="#f0588f"/></linearGradient>
+  <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d98848"/><stop offset=".55" stop-color="#a8552a"/><stop offset="1" stop-color="#7a3516"/></linearGradient>
+  <linearGradient id="gWoodV" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d98848"/><stop offset="1" stop-color="#8a401c"/></linearGradient>
+  <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe58a"/><stop offset="1" stop-color="#d99a16"/></linearGradient>
+  <linearGradient id="gBlue" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#5a96ff"/><stop offset="1" stop-color="#1d4ce0"/></linearGradient>
+  <linearGradient id="gBlue2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#86b4ff"/><stop offset="1" stop-color="#3a74f5"/></linearGradient>
+  <linearGradient id="gPurple" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#a87dff"/><stop offset="1" stop-color="#6529e0"/></linearGradient>
+  <linearGradient id="gTeal" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#2bd4c2"/><stop offset="1" stop-color="#0a8f86"/></linearGradient>
+  <linearGradient id="gGreen" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#5be584"/><stop offset="1" stop-color="#12a04a"/></linearGradient>
+  <linearGradient id="gIvory" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#ece0c6"/></linearGradient>
+  <linearGradient id="gStone" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fbefd8"/><stop offset="1" stop-color="#d3b688"/></linearGradient>
+  <linearGradient id="gLime" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d3f04a"/><stop offset="1" stop-color="#74bd17"/></linearGradient>
+  <linearGradient id="gOrange" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#ffab52"/><stop offset="1" stop-color="#f05f0c"/></linearGradient>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eef3fb"/><stop offset=".5" stop-color="#b4c0d3"/><stop offset="1" stop-color="#77869f"/></linearGradient>
+  <linearGradient id="gYellow" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#ffe45c"/><stop offset="1" stop-color="#ffbf0f"/></linearGradient>
+  <clipPath id="slotclip"><rect x="0" y="-60" width="220" height="137"/></clipPath>
+</defs>
 
-  <header class="hero" id="home">
-    <div class="wrap">
-      <nav class="bar" aria-label="Main">
-        <a href="#home" class="brand">Christopher Rego</a>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#academia">Academia</a></li>
-          <li><a href="#coursework">Coursework</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+<symbol id="book" viewBox="0 0 204 240">
+  <rect x="26" y="20" width="170" height="212" rx="16" fill="#8c0d25"/>
+  <rect x="24" y="16" width="164" height="206" rx="9" fill="#fbf0d9"/>
+  <path d="M182 26v188M176 26v190M170 24v190M30 217h154M30 211h150" stroke="#d6c39b" stroke-width="2" fill="none"/>
+  <g filter="url(#clay)"><rect x="8" y="6" width="166" height="204" rx="17" fill="url(#gRed)"/></g>
+  <path d="M38 9v198" stroke="#8c0d25" stroke-width="5" opacity=".55"/><path d="M43 12v192" stroke="#fff" stroke-width="2" opacity=".35"/>
+  <g filter="url(#clayS)"><circle cx="122" cy="76" r="38" fill="#ffd24a"/></g>
+  <g filter="url(#clayS)"><path d="M58 112a40 40 0 0 1 80 0z" fill="#fff3dc"/></g>
+  <rect x="58" y="126" width="98" height="9" rx="4.500" fill="#fff" opacity=".9"/>
+  <g filter="url(#clayS)"><rect x="56" y="154" width="72" height="40" rx="7" fill="#fffaf0"/></g>
+  <text x="92" y="181" text-anchor="middle" font-size="17" font-weight="700" fill="#2a1512" letter-spacing="-.4">JA 74.5</text>
+</symbol>
 
-      <h1 class="name">Christopher<br />Rego</h1>
+<symbol id="brain" viewBox="0 0 240 206">
+  <g filter="url(#clayS)"><path d="M130 142c8 16 8 34 4 50q14 10 30 2c-2-18 0-34 6-50z" fill="#d9437c"/></g>
+  <g filter="url(#clayS)"><ellipse cx="182" cy="150" rx="38" ry="25" fill="#e24a85"/></g>
+  <path d="M154 146q28 9 58-1M156 156q26 9 52 0M164 166q18 6 36 0" stroke="#a9215a" stroke-width="3.500" fill="none" stroke-linecap="round"/>
+  <g filter="url(#clay)"><path d="M50 142C22 141 6 116 20 94 6 70 26 44 52 48 58 22 92 12 112 26 132 6 168 12 178 34 206 30 228 56 218 82c16 18 8 46-16 50-4 16-22 24-38 17-12 11-30 12-42 3-18 13-42 9-48-7-8 2-17 1-24-3z" fill="url(#gPink)"/></g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#ffd3e0" stroke-width="5" transform="translate(2 4)"><use href="#folds"/></g>
+    <g stroke="#c22e69" stroke-width="6.500"><path id="folds" d="M52 50c2 14 14 18 24 14M112 28c-10 10-8 24 4 28 12 3 18 14 10 24M178 36c-14 0-22 12-16 24 5 10-1 20-12 21M218 82c-12-8-26-4-30 8M22 94c12-9 28-6 34 6 5 11 18 13 27 6M50 141c-4-12 4-21 15-21M72 145c0-14 12-19 24-15 13 4 26-2 28-14M124 151c-3-13 6-22 18-21M164 149c-4-14 5-24 18-24M84 88c9-8 9-18 2-26M146 104c12 4 24 0 28-9"/></g>
+  </g>
+  <ellipse cx="76" cy="38" rx="15" ry="6" fill="#fff" opacity=".6" transform="rotate(-24 76 38)"/>
+</symbol>
 
-      <div class="sub">
-        <p>Psychology student at Ohio State, working toward a master's in political science.</p>
-        <span>Columbus, OH</span>
-      </div>
+<symbol id="gavel" viewBox="0 0 244 226">
+  <g filter="url(#clay)"><path d="M108 86h28l4 104c1 34-37 34-36 0z" fill="url(#gWoodV)"/></g>
+  <rect x="102" y="92" width="40" height="15" rx="7" fill="url(#gGold)" filter="url(#clayS)"/>
+  <g filter="url(#clay)"><rect x="34" y="12" width="176" height="82" rx="20" fill="url(#gWood)"/></g>
+  <path d="M96 40q28-6 56 1M92 64q32 7 62-1" stroke="#6b2d10" stroke-width="3" opacity=".45" fill="none" stroke-linecap="round"/>
+  <g filter="url(#clayS)"><rect x="64" y="8" width="15" height="90" rx="6" fill="url(#gGold)"/><rect x="165" y="8" width="15" height="90" rx="6" fill="url(#gGold)"/></g>
+  <g filter="url(#clay)"><rect x="8" y="4" width="44" height="98" rx="17" fill="url(#gWood)"/><rect x="192" y="4" width="44" height="98" rx="17" fill="url(#gWood)"/></g>
+</symbol>
+
+<symbol id="ballotbase" viewBox="0 58 220 172">
+  <g filter="url(#clay)"><path d="M16 84h188v118q0 22-22 22H38q-22 0-22-22z" fill="url(#gBlue)"/></g>
+  <g filter="url(#clay)"><rect x="4" y="60" width="212" height="40" rx="15" fill="url(#gBlue2)"/></g>
+  <rect x="54" y="72" width="112" height="13" rx="6.500" fill="#0b1f66"/>
+  <g filter="url(#clayS)"><rect x="70" y="118" width="80" height="80" rx="20" fill="#fff"/></g>
+  <path d="M89 158l15 16 28-32" stroke="#1d4ce0" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</symbol>
+<symbol id="slip" viewBox="0 0 220 90"><g filter="url(#clayS)"><rect x="66" y="0" width="88" height="86" rx="8" fill="#fffdf6"/></g>
+  <rect x="78" y="14" width="18" height="18" rx="5" fill="#ff5a5f"/><path d="M82 23l4 4 7-8" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M104 23h38M80 46h16M104 46h30" stroke="#b9b3a2" stroke-width="7" stroke-linecap="round"/></symbol>
+<symbol id="ballot" viewBox="0 0 220 230">
+  <g transform="rotate(5 110 60)"><use href="#slip" x="0" y="4" width="220" height="90"/></g>
+  <use href="#ballotbase" x="0" y="58" width="220" height="172"/>
+  <path d="M54 78.500q0 6.500 6.500 6.500h99q6.500 0 6.500-6.500z" fill="#0b1f66"/>
+</symbol>
+
+<symbol id="faders" viewBox="0 0 184 240">
+  <g filter="url(#clay)"><rect x="6" y="6" width="172" height="228" rx="34" fill="url(#gPurple)"/></g>
+  <g fill="#2c0d78"><rect x="42" y="82" width="12" height="128" rx="6"/><rect x="86" y="82" width="12" height="128" rx="6"/><rect x="130" y="82" width="12" height="128" rx="6"/></g>
+  <path d="M28 100h8M28 128h8M28 156h8M28 184h8M148 100h8M148 128h8M148 156h8M148 184h8" stroke="#d9c6ff" stroke-width="3.500" stroke-linecap="round"/>
+  <g filter="url(#clayS)"><circle cx="48" cy="48" r="17" fill="#fff"/><circle cx="92" cy="48" r="17" fill="#fff"/><circle cx="136" cy="48" r="17" fill="#fff"/></g>
+  <path d="M48 48l-8-9M92 48V36M136 48l9-8" stroke="#4a17b8" stroke-width="5" stroke-linecap="round"/>
+  <g filter="url(#clayS)"><rect x="29" y="140" width="38" height="28" rx="9" fill="#ffd21f"/><rect x="73" y="98" width="38" height="28" rx="9" fill="#ff6b5e"/><rect x="117" y="168" width="38" height="28" rx="9" fill="#3ee0a0"/></g>
+  <path d="M35 154h26M79 112h26M123 182h26" stroke="#1d083f" stroke-width="3" opacity=".6" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="apron" viewBox="0 0 208 244">
+  <path d="M74 66C66 0 142 0 134 66" stroke="#087068" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <path d="M28 118c-20 4-24 22-14 34M180 118c20 4 24 22 14 34" stroke="#087068" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <g filter="url(#clay)"><path d="M72 54h64q8 0 9 9c3 26 16 40 34 43q9 2 9 11l4 96q1 25-24 25H40q-25 0-24-25l4-96q0-9 9-11c18-3 31-17 34-43q1-9 9-9z" fill="url(#gTeal)"/></g>
+  <path d="M80 66h48" stroke="#c9fff7" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" opacity=".8"/>
+  <g filter="url(#clayS)"><path d="M126 116l10-14 10 14v50h-20z" fill="#ff9b3d"/></g><path d="M131.500 109l4.500-7 4.500 7z" fill="#2a1a12"/>
+  <g filter="url(#clayS)"><rect x="60" y="116" width="54" height="54" rx="16" fill="url(#gYellow)"/><circle cx="87" cy="142" r="13" fill="#fff8dd"/></g>
+  <g filter="url(#clayS)"><path d="M46 152h116v44q0 20-20 20H66q-20 0-20-20z" fill="#0fa79b"/></g>
+  <path d="M55 163h98M104 170v38" stroke="#c9fff7" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round" opacity=".8"/>
+</symbol>
+
+<symbol id="bubble" viewBox="0 0 232 206">
+  <g filter="url(#clay)"><path d="M52 8h128q46 0 46 46v52q0 46-46 46h-66l-40 42q-10 9-12-5l-4-38q-52-1-52-45V54Q6 8 52 8z" fill="url(#gGreen)"/></g>
+  <text x="115" y="112" text-anchor="middle" font-size="98" font-weight="700" fill="#fff" letter-spacing="-5">Aa</text>
+</symbol>
+
+<symbol id="hanzi" viewBox="0 0 188 240">
+  <g filter="url(#clay)"><rect x="18" y="20" width="164" height="214" rx="32" fill="#10a45c"/></g>
+  <rect x="13" y="13" width="164" height="211" rx="31" fill="#cfbf9c"/>
+  <g filter="url(#clay)"><rect x="6" y="5" width="164" height="210" rx="31" fill="url(#gIvory)"/></g>
+  <g text-anchor="middle" font-size="86" font-weight="900" font-family="'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif"><text x="88" y="98" fill="#d6172f">你</text><text x="88" y="188" fill="#12306e">好</text></g>
+</symbol>
+
+<symbol id="column" viewBox="0 0 248 232">
+  <g filter="url(#clay)"><path d="M64 84h120v142H64z" fill="url(#gStone)"/></g>
+  <g stroke="#a98755" stroke-width="10" stroke-linecap="round"><path d="M84 122v92M104 122v92M124 122v92M144 122v92M164 122v92"/></g>
+  <g stroke="#fff6e2" stroke-width="2.500" stroke-linecap="round" opacity=".85"><path d="M91 122v92M111 122v92M131 122v92M151 122v92M171 122v92"/></g>
+  <g filter="url(#clayS)"><rect x="56" y="92" width="136" height="17" rx="8" fill="#f0ddb8"/></g>
+  <g filter="url(#clay)"><path d="M48 28h152v44q-76 26-152 0z" fill="url(#gStone)"/><circle cx="46" cy="66" r="39" fill="url(#gStone)"/><circle cx="202" cy="66" r="39" fill="url(#gStone)"/></g>
+  <g fill="none" stroke="#a07c48" stroke-width="7" stroke-linecap="round"><path d="M46 40a26 26 0 1 0 26 28 18 18 0 0 0-19-17 14 14 0 0 0-13 15 9 9 0 0 0 9 8"/><path d="M202 40a26 26 0 1 1-26 28 18 18 0 0 1 19-17 14 14 0 0 1 13 15 9 9 0 0 1-9 8"/></g>
+  <path d="M94 50q30 9 60 0" stroke="#b8955f" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <g filter="url(#clay)"><rect x="12" y="4" width="224" height="31" rx="11" fill="#fbefd6"/></g>
+</symbol>
+
+<symbol id="snake" viewBox="0 0 226 222">
+  <g filter="url(#clayS)"><path d="M186 196c24 4 34-14 30-34-1-7-10-6-10 1 0 12-8 14-22 10z" fill="#74bd17"/></g>
+  <g filter="url(#clay)"><rect x="8" y="158" width="200" height="58" rx="29" fill="url(#gLime)"/></g>
+  <g filter="url(#clay)"><rect x="24" y="112" width="168" height="56" rx="28" fill="url(#gLime)"/></g>
+  <g filter="url(#clay)"><rect x="44" y="70" width="128" height="52" rx="26" fill="url(#gLime)"/></g>
+  <g fill="#2f7a10"><path d="M38 176l15 11-15 11-15-11zM76 176l15 11-15 11-15-11zM114 176l15 11-15 11-15-11zM152 176l15 11-15 11-15-11zM56 129l14 10-14 10-14-10zM92 129l14 10-14 10-14-10zM128 129l14 10-14 10-14-10zM164 129l14 10-14 10-14-10zM72 88l12 9-12 9-12-9z"/></g>
+  <path d="M190 58q14 2 20 10m-14-8q12-6 20-3" stroke="#ff4f5e" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <g filter="url(#clay)"><path d="M84 84C74 34 104 4 146 8c34 3 52 22 50 42-2 22-24 32-52 32-8 0-12 6-12 14z" fill="url(#gLime)"/></g>
+  <g filter="url(#clayS)"><circle cx="138" cy="32" r="16" fill="#fff"/><circle cx="172" cy="33" r="13" fill="#fff"/></g>
+  <circle cx="142" cy="34" r="8" fill="#101a05"/><circle cx="175" cy="35" r="6.500" fill="#101a05"/><circle cx="145" cy="31" r="2.500" fill="#fff"/><circle cx="177" cy="32" r="2" fill="#fff"/>
+  <path d="M148 62q18 6 32-3" stroke="#2f7a10" stroke-width="4.500" fill="none" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="cup" viewBox="0 0 236 208">
+  <g filter="url(#clay)"><path fill-rule="evenodd" d="M164 56h22c62 0 62 100 0 100h-22v-28h18c26 0 26-44 0-44h-18z" fill="url(#gOrange)"/></g>
+  <g filter="url(#clay)"><path d="M8 34h172v112q0 56-56 56H64q-56 0-56-56z" fill="url(#gOrange)"/></g>
+  <ellipse cx="94" cy="32" rx="86" ry="25" fill="#ffc88c"/><ellipse cx="94" cy="34" rx="74" ry="18" fill="#a84308"/>
+  <ellipse cx="94" cy="38" rx="69" ry="14" fill="#4a1f0b"/><path d="M48 38q16-9 36-9" stroke="#a5673a" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <text x="94" y="150" text-anchor="middle" font-size="86" font-weight="700" fill="#fff" letter-spacing="2">{ }</text>
+</symbol>
+
+<symbol id="hammer" viewBox="0 0 216 246">
+  <g filter="url(#clay)"><path d="M84 56h32l5 130H79z" fill="url(#gYellow)"/></g>
+  <g filter="url(#clay)"><path d="M78 130h44l5 90q1 20-20 20H93q-21 0-20-20z" fill="url(#gRed)"/></g>
+  <path d="M86 156h28M85 174h30M84 192h32M83 210h34" stroke="#8c0d25" stroke-width="5.500" stroke-linecap="round" opacity=".7"/>
+  <g filter="url(#clay)"><path d="M44 20h92c38 0 62 16 72 52 2 8-7 12-12 5-14-18-32-22-54-16-4 1-8 9-14 9H76c-8 0-10-6-16-6H44z" fill="url(#gSteel)"/></g>
+  <g filter="url(#clay)"><rect x="8" y="8" width="46" height="70" rx="14" fill="url(#gSteel)"/></g>
+</symbol>
+
+<symbol id="dice" viewBox="0 0 208 222">
+  <g stroke-linejoin="round" stroke-width="18" filter="url(#clayS)">
+    <path d="M18 66l86 44v96l-86-46z" fill="#ffc21a" stroke="#ffc21a"/>
+    <path d="M190 66l-86 44v96l86-46z" fill="#e79600" stroke="#e79600"/>
+    <path d="M104 18l86 46-86 46-86-46z" fill="#ffe766" stroke="#ffe766"/>
+  </g>
+  <path d="M20 68l84 44 84-44M104 114v90" stroke="#fff3a8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+  <g fill="#38200a"><ellipse cx="104" cy="64" rx="17" ry="9.500"/>
+    <ellipse cx="38" cy="98" rx="9" ry="13" transform="rotate(-14 38 98)"/><ellipse cx="82" cy="170" rx="9" ry="13" transform="rotate(-14 82 170)"/><ellipse cx="60" cy="134" rx="9" ry="13" transform="rotate(-14 60 134)"/>
+    <ellipse cx="126" cy="126" rx="9" ry="13" transform="rotate(14 126 126)"/><ellipse cx="170" cy="103" rx="9" ry="13" transform="rotate(14 170 103)"/><ellipse cx="126" cy="172" rx="9" ry="13" transform="rotate(14 126 172)"/><ellipse cx="170" cy="149" rx="9" ry="13" transform="rotate(14 170 149)"/></g>
+  <ellipse cx="68" cy="48" rx="19" ry="5" fill="#fff" opacity=".75" transform="rotate(-27 68 48)"/>
+</symbol>
+</svg>
+<header class="hero band" id="home">
+  <div class="in" style="width:100%">
+    <nav aria-label="Main"><a class="me" href="#home">Christopher Rego</a>
+      <ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#coursework">Courses</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <h1 aria-label="Christopher Rego"><span>Christopher</span></h1>
+    <div class="herorow"><div class="h1b" aria-hidden="true">Rego</div>
+      <div class="ledebox"><p>I’m a psychology student at Ohio State with a minor in history, working toward a master’s in political science. I study how people see the groups around them. This group has my things.</p>
+        <div class="acts"><a class="btn" href="resume.pdf" download>Download résumé (PDF)</a><a class="btn w" href="#contact">Get in touch</a></div></div></div>
+  </div>
+  <div class="route" id="route" role="img" aria-label="A parade of small figures carrying giant objects: a library book, a brain, a ballot box, a stone column and more"></div>
+</header>
+<main>
+<section class="about band" id="about"><div class="in float">
+  <div class="txt"><h2>How people pick sides, and decide what’s right.</h2>
+    <p class="big">That’s what I study: political and moral psychology. How people form political beliefs, judge right and wrong, and see the groups around them.</p>
+    <p>I value consistency, reliability, and clear communication. I’m open to research positions, internships, and collaboration.</p></div>
+  <div class="slot" data-o="brain" data-from="r"></div>
+</div></section>
+<section class="osu band" id="academia"><div class="in float flip">
+  <div class="slot" data-o="column" data-from="l"></div>
+  <div class="txt"><h2>Ohio State, class of 2028.</h2>
+    <p class="big">B.A. in Psychology with a minor in History, graduating in spring. After that, a master’s in political science.</p>
+    <p>I started in August 2024 and I’ve made the Dean’s List four semesters running. Before that: Hudson High School, summa cum laude.</p></div>
+</div></section>
+<section class="lib band" id="work"><div class="in float">
+  <div class="txt"><h2>I work at two libraries.</h2>
+    <dl class="two"><div><dt>Circulation desk attendant, Ohio State</dt><dd>Since January 2025. I help students find and check out books, keep the library in order, and get to know the regular patrons.</dd></div>
+    <div><dt>Page, Hudson Library &amp; Historical Society</dt><dd>Since October 2022. I shelve books, set up programs and events, and pack books for interlibrary loan.</dd></div></dl></div>
+  <div class="slot" data-o="book" data-from="r"></div>
+</div></section>
+
+<section class="jobs band"><div class="in"><h2>Other things I’ve carried.</h2>
+  <ul>
+    <li><div class="slot" data-o="apron" data-from="l"></div><h3>Sales associate</h3><p class="when">Lowe’s, May 2024 to August 2025</p><p>I helped customers, kept the shelves stocked, and prepared displays for seasonal sales.</p></li>
+    <li><div class="slot" data-o="bubble" data-from="l"></div><h3>English tutor</h3><p class="when">Hudson, June to August 2024</p><p>One-on-one lessons with an ESL student, with plenty of conversation practice.</p></li>
+    <li><div class="slot" data-o="hammer" data-from="r"></div><h3>Ramp builder</h3><p class="when">Appalachia Service Project, June 2021 and June 2022</p><p>Volunteer in Kentucky. I rebuilt one ramp, began repairing a home’s siding, and started another ramp.</p></li>
+    <li><div class="slot" data-o="faders" data-from="r"></div><h3>Church audio and video</h3><p class="when">Hudson, since January 2020</p><p>Volunteer on the soundboard, cameras, and slides for live-streamed services.</p></li>
+  </ul></div></section>
+
+<section class="courses band" id="coursework"><div class="in"><h2>Fourteen courses, in formation.</h2></div>
+  <div class="lane" id="lane" aria-hidden="true"></div>
+  <div class="in groups">
+    <div><h3>Start here</h3><ul><li>American Government: Culture &amp; Behavior<span>POLITSC 2110</span></li><li>Research Methods<span>PSYCH 2300</span></li><li>Stereotyping &amp; Prejudice<span>PSYCH 3375</span></li></ul></div>
+    <div><h3>Politics &amp; society</h3><ul><li>Ruling the World<span>PSYCH 3900</span></li><li>Religion &amp; Law in Comparative Perspective<span>HISTORY 3680</span></li><li>Introduction to Social Psychology<span>PSYCH 3325</span></li></ul></div>
+    <div><h3>Research &amp; data</h3><ul><li>Data Analysis in Psychology<span>PSYCH 2220</span></li><li>Introduction to Statistical Practice<span>STAT 1450</span></li><li>Introduction to Cognitive Neuroscience<span>PSYCH 3513</span></li></ul></div>
+    <div><h3>This year</h3><ul><li>Political Psychology<span>POLITSC 3170</span></li><li>Science of Moral Understanding<span>PSYCH 4444</span></li><li>Behavioral Game Theory<span>PSYCH 5871</span></li><li>Social Psychology Lab<span>PSYCH 4520</span></li><li>Psychology &amp; Law<span>PSYCH 4485</span></li></ul></div>
+  </div></section>
+
+<section class="skills band" id="skills"><div class="in"><h2>I can design a study, analyze the data, write it in Python or Java, and say hello in second-year Mandarin.</h2>
+  <p class="big" style="margin-top:26px;max-width:34em">I’m also organized, on time, clear, and good on a team.</p>
+  <div class="four"><div class="slot" data-o="dice" data-from="l"></div><div class="slot" data-o="snake" data-from="l"></div><div class="slot" data-o="cup" data-from="r"></div><div class="slot" data-o="hanzi" data-from="r"></div></div>
+</div></section>
+
+<section class="contact band" id="contact"><div class="in"><h2>Where should the parade go next?</h2>
+  <div class="cg"><div><p class="big">I’d like to hear about research positions, internships, and student opportunities in psychology or political science.</p>
+    <p class="links"><a href="mailto:contact@christopherrego.com">contact@christopherrego.com</a><a href="https://www.linkedin.com/in/christopher-rego-076657205/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="resume.pdf" download>Résumé (PDF)</a></p>
     </div>
-  </header>
+  <form id="form" action="https://formsubmit.co/contact@christopherrego.com" method="POST">
+    <input type="hidden" name="_subject" value="New portfolio contact form message"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table">
+    <label for="name">Name</label><input id="name" name="name" autocomplete="name" required>
+    <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+    <label for="message">Message</label><textarea id="message" name="message" required></textarea>
+    <button class="btn" type="submit">Send message</button><p class="status" id="status" role="status"></p></form><div class="slot" data-o="ballot" data-from="l"></div></div>
+</div></section>
+</main>
+<footer><div class="in"><span>© 2026 Christopher Rego</span><a href="#home">Back to top</a></div></footer>
+<dialog id="sheet" aria-labelledby="stitle"><div class="sh"><div id="sart"></div><div><h3 id="stitle"></h3><p id="stext"></p><div class="acts"><button class="btn" id="sclose" type="button">Hand it back</button></div></div></div></dialog>
 
-  <main>
-    <section class="about wrap" id="about">
-      <h2>About me</h2>
-      <div class="about-text">
-        <p>
-          I'm a psychology student at The Ohio State University with a minor in history.
-          I study political and moral psychology: how people form political beliefs,
-          judge right and wrong, and see the groups around them. After graduating, I plan
-          to pursue a master's in political science.
-        </p>
-        <p class="quiet">
-          I've made the Dean's List four semesters running. I value consistency,
-          reliability, and clear communication, and I'm open to research positions,
-          internships, and collaboration.
-          <a href="resume.pdf" download>Download résumé (PDF)</a>
-        </p>
-      </div>
-    </section>
+<script>
+(() => {
+'use strict';
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TAU = Math.PI*2, INK='#1b1642';
+const R = (a=1,b)=> b===undefined ? Math.random()*a : a+Math.random()*(b-a);
+const pick = a => a[Math.random()*a.length|0];
+const $ = s => document.querySelector(s);
+//            tomato     sun       leaf      grape     bubble    sky
+const COL = ['#ff5230','#ffc81f','#14b06c','#7447ff','#ff7fbb','#2fa8ff'];
+const DRK = ['#d2360f','#e0a200','#0a8a51','#5427d6','#e2589b','#0f83d6'];
+const FACE= ['#ffe6cc','#ffd9e4','#d8f0ff','#e0f7d6','#ece2ff','#fff2bd'];
+const PANT= ['#4a3fae','#5a35dc','#1381c4','#b03c1f','#149a63'];
 
-    <section class="photos" id="academia" aria-label="Academia">
-      <article class="photo photo-osu">
-        <div class="photo-text">
-          <p class="photo-year">2024–28</p>
-          <h3>The Ohio State University</h3>
-          <p>B.A. Psychology, minor in History. Graduating spring 2028.</p>
-        </div>
-      </article>
-      <article class="photo photo-library">
-        <div class="photo-text">
-          <p class="photo-year">2025–</p>
-          <h3>Circulation Desk Attendant</h3>
-          <p>University library. I help students find and check out books, keep the library in order, and get to know regular patrons.</p>
-        </div>
-      </article>
-    </section>
+/* ---------- one toy person: feet at 0,0, about 42 units tall ---------- */
+function person(c, g, p={}) {
+  const col=COL[g.c], drk=DRK[g.c], face=FACE[g.f], hatc=COL[g.hc];
+  const sw = p.walk!==undefined ? Math.sin(p.walk) : 0, up=p.up||0, lx=(p.lx||0)*1.5, ly=(p.ly||0)*1.1;
+  c.save(); c.lineCap='round'; c.lineJoin='round';
+  if (p.sit) c.translate(0,8);
+  // legs
+  for (const s of [-1,1]) {
+    const k = p.sit ? Math.sin((p.t||0)*2.2+s*1.1+g.id)*2.4 : sw*s*4.6;
+    const lift = p.sit ? -7 : Math.max(0,-sw*s)*2.6;
+    c.strokeStyle=p.sit?drk:PANT[g.p]; c.lineWidth=6; c.beginPath(); c.moveTo(s*3.8,-10); c.lineTo(s*3.8+k*.7,-3.4-lift); c.stroke();
+    c.fillStyle=p.sit?'#fff':g.p!==0?INK:'#4d4682'; c.beginPath(); c.ellipse(s*3.8+k*.8+(p.sit?0:.6*(p.dir||0)),-2-lift,4,2.6,0,0,TAU); c.fill();
+  }
+  c.translate(0,-Math.abs(sw)*1.4);
+  // arm behind
+  const arm = s => {
+    let hx=s*11.5, hy=-11+sw*s*2;
+    if (up) { hx=s*(11.5+ (p.wig||0)*s*1.5); hy=-11-up*32; }
+    if (p.hold) { hx=s*7.5; hy=-14; }
+    c.strokeStyle=drk; c.lineWidth=5; c.beginPath(); c.moveTo(s*7,-18.5); c.quadraticCurveTo(s*(up?14:11),(-18.5+hy)/2+(up?2:-1),hx,hy); c.stroke();
+    c.fillStyle=face; c.beginPath(); c.arc(hx,hy,2.7,0,TAU); c.fill();
+  };
+  if(!p.hold){arm(-1);arm(1)}
+  // body
+  c.fillStyle=col; c.beginPath(); c.moveTo(-6.5,-22); c.lineTo(6.5,-22); c.quadraticCurveTo(9.5,-14,9,-8); c.quadraticCurveTo(0,-4.6,-9,-8); c.quadraticCurveTo(-9.5,-14,-6.5,-22); c.fill();
+  if (g.s===1){c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2.4;c.beginPath();c.moveTo(-8.3,-13);c.quadraticCurveTo(0,-10.6,8.3,-13);c.stroke()}
+  if (g.s===2){c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.arc(0,-13,2.7,0,TAU);c.fill()}
+  // behind-head hats
+  if(g.h===5){for(const s of[-1,1]){c.fillStyle=hatc;c.beginPath();c.ellipse(s*5.5,-45,3.4,8.5,s*.16,0,TAU);c.fill();c.fillStyle=face;c.beginPath();c.ellipse(s*5.5,-45,1.5,5.4,s*.16,0,TAU);c.fill()}}
+  if(g.h===4){c.fillStyle=drk;c.beginPath();c.arc(0,-43.5,4.8,0,TAU);c.fill()}
+  // head
+  c.fillStyle=g.hood?col:face; c.beginPath(); c.ellipse(0,-31,12,11,0,0,TAU); c.fill();
+  if(g.hood){c.fillStyle=face;c.beginPath();c.ellipse(lx*.7,-29.6+ly*.4,9,7.8,0,0,TAU);c.fill()}
+  else{c.fillStyle=g.h===4?drk:PANT[g.p];c.beginPath();c.ellipse(0,-31,12,11,0,Math.PI*1.03,Math.PI*1.97);c.quadraticCurveTo(3,-35,-11.8,-31.6);c.fill()}
+  // face
+  const ex=lx*1.1, ey=-30+ly;
+  c.fillStyle=INK; c.strokeStyle=INK;
+  if(p.dizzy){c.lineWidth=1.2;for(const s of[-1,1]){c.beginPath();c.moveTo(s*4-1.6+ex,ey-1.6);c.lineTo(s*4+1.6+ex,ey+1.6);c.moveTo(s*4+1.6+ex,ey-1.6);c.lineTo(s*4-1.6+ex,ey+1.6);c.stroke()}}
+  else if(p.blink){c.lineWidth=1.3;for(const s of[-1,1]){c.beginPath();c.moveTo(s*4-1.7+ex,ey);c.lineTo(s*4+1.7+ex,ey);c.stroke()}}
+  else for(const s of[-1,1]){const e=p.wow?1.3:1;c.fillStyle=INK;c.beginPath();c.ellipse(s*4+ex,ey,1.7*e,2.3*e,0,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(s*4+ex+.6,ey-.9,.65,0,TAU);c.fill()}
+  c.fillStyle='rgba(255,80,110,.32)';for(const s of[-1,1]){c.beginPath();c.ellipse(s*6.6+ex*.8,ey+3.2,1.7,1.1,0,0,TAU);c.fill()}
+  c.strokeStyle=INK;c.lineWidth=1.25;c.fillStyle='#8d1f3c';c.beginPath();
+  if(p.sad){c.arc(ex,ey+6.3,2.2,Math.PI*1.15,Math.PI*1.85);c.stroke();c.beginPath();for(const s of[-1,1]){c.moveTo(s*5.6+ex,ey-3.4);c.lineTo(s*2.6+ex,ey-4.6)}c.stroke()}
+  else if(p.wow||p.up){c.ellipse(ex,ey+4,1.9,p.wow?2.3:1.9,0,0,TAU);c.fill()}
+  else{c.arc(ex,ey+2.4,2.1,Math.PI*.15,Math.PI*.85);c.stroke()}
+  // gloss
+  c.fillStyle='rgba(255,255,255,.55)';c.beginPath();c.ellipse(-7.2,-37.2,2.6,1.4,-.7,0,TAU);c.fill();
+  // hats on top
+  c.fillStyle=hatc;
+  if(g.h===1){c.beginPath();c.ellipse(0,-36.5,11.4,8.5,0,Math.PI,TAU);c.fill();c.fillStyle=DRK[g.hc];c.beginPath();c.ellipse(7,-36.3,9.5,2,.05,0,TAU);c.fill()}
+  if(g.h===2){c.beginPath();c.ellipse(0,-36,11.6,10,0,Math.PI,TAU);c.fill();c.fillStyle=DRK[g.hc];c.beginPath();c.roundRect(-12.4,-38,24.8,4.6,2.3);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(0,-46.5,3.1,0,TAU);c.fill()}
+  if(g.h===3){c.beginPath();c.moveTo(-7,-39.5);c.quadraticCurveTo(0,-37,7,-39.5);c.lineTo(0,-56);c.closePath();c.fill();c.fillStyle='#fff';c.beginPath();c.arc(0,-56,2.3,0,TAU);c.arc(1.2,-44.5,1.4,0,TAU);c.fill()}
+  if(g.h===6){c.fillStyle=INK;c.beginPath();c.roundRect(-9,-42,18,6,2);c.fill();c.beginPath();c.moveTo(-15,-43);c.lineTo(0,-48.5);c.lineTo(15,-43);c.lineTo(0,-37.8);c.closePath();c.fill();c.strokeStyle=COL[1];c.lineWidth=1.4;c.beginPath();c.moveTo(0,-43);c.lineTo(11,-41);c.lineTo(11.4+sw,-35);c.stroke();c.fillStyle=COL[1];c.beginPath();c.arc(11.4+sw,-34.4,1.7,0,TAU);c.fill()}
+  if(g.h===7){c.strokeStyle='#d9d4ff';c.lineWidth=2.6;c.beginPath();c.arc(0,-32,13,Math.PI*1.05,Math.PI*1.95);c.stroke();c.fillStyle=hatc;for(const s of[-1,1]){c.beginPath();c.roundRect(s*13-2.8,-35.5,5.6,9.5,2.6);c.fill()}}
+  if(p.hold){prop(c,p.hold,g);arm(-1);arm(1)}
+  c.restore();
+}
+function prop(c,k,g){
+  if(k==='books'){let y=-12;[2,0,3,1].slice(0,g.n||3).forEach((b,i)=>{const w=15-(i*7%4),x=(i%2?1:-1)*.8;c.fillStyle=COL[(b+g.id)%6];c.beginPath();c.roundRect(x-w/2,y-4,w,4,1);c.fill();c.fillStyle='#fff';c.fillRect(x+w/2-2.6,y-3.2,2.6,2.4);y-=4.1})}
+  if(k==='box'){c.fillStyle='#d99a5b';c.beginPath();c.roundRect(-10,-24,20,15,1.6);c.fill();c.fillStyle='#f3cfa0';c.fillRect(-2.2,-24,4.4,15)}
+  if(k==='letter'){c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=1.1;c.beginPath();c.roundRect(-8,-20,16,10.5,1.4);c.fill();c.stroke();c.beginPath();c.moveTo(-8,-19);c.lineTo(0,-13.6);c.lineTo(8,-19);c.stroke()}
+}
+let uid=0;
+const HATS=[0,0,1,2,3,4,5,7];
+const mk=(o={})=>{const c=o.c??(R(6)|0);let hc=R(6)|0;if(hc===c)hc=(c+1+(R(4)|0))%6;return Object.assign({id:uid++,c,hc,f:R(6)|0,p:R(5)|0,h:pick(HATS),s:R(4)|0,hood:Math.random()<.6,ph:R(TAU),bl:R(5)},o)};
+const blinking=(g,t)=>!RM&&((t+g.bl)%(3.4+g.bl*.4))<.13;
 
-    <section class="coursework" id="coursework">
-      <div class="wrap">
-        <h2>Coursework</h2>
+/* ---------- one loop, only for what is on screen ---------- */
+const items=[]; let last=0, raf=0;
+const io=new IntersectionObserver(es=>{for(const e of es){const it=items.find(i=>i.el===e.target);if(it)it.on=e.isIntersecting}kick()},{rootMargin:'40px'});
+function add(it){items.push(it);it.on=false;io.observe(it.el)}
+function loop(ms){raf=0;const t=ms/1000,dt=Math.min(.04,t-last||.016);last=t;let any=false;for(const i of items)if(i.on){any=true;i.tick(dt,t)}if(any&&!document.hidden)raf=requestAnimationFrame(loop)}
+function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',kick);
+const mouse={x:-1e4,y:-1e4};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse.x=e.clientX;mouse.y=e.clientY}},{passive:true});
+const DPR=()=>Math.min(2,devicePixelRatio||1);
 
-        <div class="featured">
-          <div class="course">
-            <p class="course-num">2110</p>
-            <p class="course-dept">POLITSC</p>
-            <h3>American Government: Culture &amp; Behavior</h3>
-          </div>
-          <div class="course">
-            <p class="course-num">2300</p>
-            <p class="course-dept">PSYCH</p>
-            <h3>Research Methods</h3>
-          </div>
-          <div class="course">
-            <p class="course-num">3375</p>
-            <p class="course-dept">PSYCH</p>
-            <h3>Stereotyping &amp; Prejudice</h3>
-          </div>
-        </div>
+/* Mouse grabs at once. Touch has to hold still for a moment, so swiping still scrolls the page. */
+function grabbable(el,{down,move,up,tap,skip}){
+  let st=null,timer=0;
+  const pt=e=>{const r=el.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  el.addEventListener('pointerdown',e=>{if(e.button||(skip&&skip(e)))return;if(e.pointerType==='mouse')e.preventDefault();const p=pt(e);st={id:e.pointerId,p0:p,p,on:false,touch:e.pointerType!=='mouse'};
+    if(st.touch)timer=setTimeout(()=>{if(st&&down(st.p)){st.on=true;navigator.vibrate&&navigator.vibrate(12)}},190)});
+  addEventListener('pointermove',e=>{if(!st||e.pointerId!==st.id)return;const p=pt(e),d=Math.hypot(p.x-st.p0.x,p.y-st.p0.y);
+    if(!st.on){if(st.touch){if(d>9){clearTimeout(timer);st=null}return}if(d>5){if(down(st.p0))st.on=true;else st=null}}
+    if(st){st.p=p;if(st.on)move(p)}});
+  el.addEventListener('touchmove',e=>{if(st&&st.on)e.preventDefault()},{passive:false});
+  el.addEventListener('contextmenu',e=>{if(st&&st.touch)e.preventDefault()});
+  const end=(e,cancel)=>{if(!st||e.pointerId!==st.id)return;clearTimeout(timer);const s=st;st=null;if(s.on)up(s.p);else if(!cancel)tap&&tap(s.p0)};
+  addEventListener('pointerup',e=>end(e,false));addEventListener('pointercancel',e=>end(e,true));
+}
 
-        <div class="groups">
-          <div class="group">
-            <h3>Politics &amp; society</h3>
-            <ul>
-              <li><span>PSYCH 3900</span>Ruling the World</li>
-              <li><span>HISTORY 3680</span>Religion &amp; Law in Comparative Perspective</li>
-              <li><span>PSYCH 3325</span>Introduction to Social Psychology</li>
-            </ul>
-          </div>
-          <div class="group">
-            <h3>Research &amp; data</h3>
-            <ul>
-              <li><span>PSYCH 2220</span>Data Analysis in Psychology</li>
-              <li><span>STAT 1450</span>Introduction to Statistical Practice</li>
-              <li><span>PSYCH 3513</span>Introduction to Cognitive Neuroscience</li>
-            </ul>
-          </div>
-          <div class="group">
-            <h3>This year</h3>
-            <ul>
-              <li><span>POLITSC 3170</span>Political Psychology</li>
-              <li><span>PSYCH 4444</span>Science of Moral Understanding</li>
-              <li><span>PSYCH 5871</span>Behavioral Game Theory</li>
-              <li><span>PSYCH 4520</span>Social Psychology Lab</li>
-              <li><span>PSYCH 4485</span>Psychology &amp; Law</li>
-            </ul>
-          </div>
-        </div>
 
-        <p class="skills"><strong>Skills</strong> Research design, data analysis, Python, Java, Mandarin Chinese (second year), organization, time management, communication, teamwork</p>
-      </div>
-    </section>
+const id=s=>document.getElementById(s), lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a,b)=>v<a?a:v>b?b:v, ss=t=>(t=clamp(t,0,1),t*t*(3-2*t));
+const T = {
+  book:{vb:[204,240],parts:[[8,6,186,224]],k:.92,name:'Library book',t:'I work the circulation desk.',p:'University library, since January 2025. I help students find and check out books, keep the library in order, and get to know the regulars. JA 74.5 is where the political psychology lives.'},
+  brain:{vb:[240,206],parts:[{poly:[[14,90],[24,56],[56,34],[104,16],[160,14],[200,34],[222,70],[224,112],[214,160],[176,184],[140,196],[70,150],[26,132]]}],k:1,name:'Brain',t:'Psychology, mostly political and moral.',p:'How people form political beliefs, judge right and wrong, and see the groups around them. The degree is a B.A. in Psychology.'},
+  gavel:{vb:[244,226],parts:[[8,4,228,98],[104,100,36,116]],k:.9,name:'Gavel',t:'This year: Psychology & Law.',p:'PSYCH 4485. It keeps company with HISTORY 3680, Religion & Law in Comparative Perspective.'},
+  ballot:{vb:[220,230],parts:[[4,60,212,164],[68,8,84,54]],k:.95,name:'Ballot box',t:'Next: a master’s in political science.',p:'That’s the plan after I graduate. POLITSC 2110, American Government, and POLITSC 3170, Political Psychology, are the head start.'},
+  faders:{vb:[184,240],parts:[[6,6,172,228]],k:.8,name:'Soundboard',t:'I run the soundboard at church.',p:'Also the cameras and the slideshow, for live-streamed services. I’ve volunteered since January 2020.'},
+  apron:{vb:[208,244],parts:[{poly:[[68,20],[140,20],[186,108],[194,226],[180,240],[28,240],[14,226],[22,108]]}],k:.84,name:'Work apron',t:'I’ve worked the floor at Lowe’s.',p:'Sales associate, May 2024 to August 2025. I answered product questions, restocked shelves and built displays for seasonal sales.'},
+  bubble:{vb:[232,206],parts:[{poly:[[6,44],[22,14],[52,6],[180,6],[212,16],[226,46],[226,112],[212,142],[180,152],[66,196],[56,150],[18,140],[6,112]]}],k:.82,name:'Speech bubble',t:'I taught English, one on one.',p:'Private tutor for an ESL student, summer 2024. Mostly conversation practice, to build confidence in spoken English.'},
+  hanzi:{vb:[188,240],parts:[[6,5,176,229]],k:.74,name:'Tile that says hello in Chinese',t:'I’m in second-year Mandarin.',p:'The tile says nǐ hǎo. It means hello, and so do I.'},
+  column:{vb:[248,232],parts:[[10,4,228,100],[62,102,124,124]],k:.98,name:'Stone column',t:'Ohio State, class of 2028.',p:'B.A. in Psychology, minor in History, graduating in spring. I’ve made the Dean’s List four semesters running.'},
+  snake:{vb:[226,222],parts:[{poly:[[8,186],[24,132],[44,94],[84,40],[112,12],[150,6],[190,24],[196,54],[192,130],[212,168],[210,206],[190,216],[28,216]]}],k:.86,name:'Python',t:'I write Python.',p:'It sits on my skills list beside research design and data analysis, where it’s the most useful of the snakes.'},
+  cup:{vb:[236,208],parts:[{poly:[[8,30],[30,12],[158,12],[180,30],[180,150],[164,186],[126,202],[62,202],[24,186],[8,150]]},[178,58,50,96]],k:.72,name:'Java cup',t:'I also write Java.',p:'The coffee is decorative. The curly braces are not.'},
+  hammer:{vb:[216,246],parts:[[8,14,190,56],[76,68,48,172]],k:.88,name:'Hammer',t:'I’ve helped build ramps.',p:'With the Appalachia Service Project in Kentucky. In June 2021 I rebuilt a ramp and started repairing the siding on a family’s home. In June 2022 I started a new ramp for a couple.'},
+  dice:{vb:[208,222],parts:[{poly:[[104,8],[196,58],[198,164],[104,216],[10,164],[12,58]]}],k:.66,name:'Die',t:'This year: Behavioral Game Theory.',p:'PSYCH 5871. What people do when the result depends on what everyone else does.'}
+};
 
-    <section class="contact" id="contact">
-      <div class="wrap contact-grid">
-        <div>
-          <h2>Contact</h2>
-          <p class="contact-copy">I'd like to hear about research positions, internships, and student opportunities in psychology or political science.</p>
-          <p class="contact-links">
-            <a href="mailto:contact@christopherrego.com">contact@christopherrego.com</a>
-            <a href="https://www.linkedin.com/in/christopher-rego-076657205/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          </p>
-        </div>
+/* how each thing likes to be carried: resting angle, and how much of its width the hands need */
+const REST={book:-.05,brain:.03,gavel:1.5,ballot:-.03,faders:.06,apron:-.05,bubble:-.04,hanzi:.07,column:-.03,snake:0,cup:-.03,hammer:-1.45,dice:0};
 
-        <form id="contact-form" action="https://formsubmit.co/contact@christopherrego.com" method="POST">
-          <input type="hidden" name="_subject" value="New portfolio contact form message" />
-          <input type="hidden" name="_captcha" value="false" />
-          <input type="hidden" name="_template" value="table" />
+/* ---------- objects: the SVG art, rasterised once so a canvas can throw it around ---------- */
+const HI={}, cache={};
+const defs=document.querySelector('.defs defs').innerHTML, sym=k=>document.getElementById(k);
+function loadArt(){return Promise.all(Object.keys(T).map(k=>new Promise(res=>{
+  const [w,h]=T[k].vb, pad=6, extra=k==='ballot'?sym('slip').outerHTML+sym('ballotbase').outerHTML:'';
+  const s=`<svg xmlns="http://www.w3.org/2000/svg" width="${(w+2*pad)*3}" height="${(h+2*pad)*3}" viewBox="${-pad} ${-pad} ${w+2*pad} ${h+2*pad}" font-family="'Helvetica Neue',Arial,sans-serif"><defs>${defs}</defs>${extra}${sym(k).innerHTML}</svg>`;
+  const im=new Image();im.onload=()=>{HI[k]=im;res()};im.onerror=()=>{console.error('art '+k);res()};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)})))}
+function sprite(k,w,dpr){const key=k+'|'+Math.round(w)+'|'+dpr;if(cache[key])return cache[key];const [vw,vh]=T[k].vb,cv=document.createElement('canvas'),s=w/vw*dpr;cv.width=Math.ceil((vw+12)*s);cv.height=Math.ceil((vh+12)*s);const c=cv.getContext('2d');c.imageSmoothingQuality='high';if(HI[k])c.drawImage(HI[k],0,0,cv.width,cv.height);return cache[key]=cv}
+function drawObj(c,dpr,o){const cv=sprite(o.k,o.w,dpr),sq=o.sq||0,ca=Math.cos(o.a),sa=Math.sin(o.a);
+  c.setTransform(dpr,0,0,dpr,o.x*dpr,o.y*dpr);c.scale(1+sq*.5,1-sq);c.rotate(o.a);c.drawImage(cv,-cv.width/2/dpr,-cv.height/2/dpr,cv.width/dpr,cv.height/dpr);c.setTransform(1,0,0,1,0,0)}
+const half=(o,a=o.a)=>({w:(Math.abs(Math.cos(a))*o.w+Math.abs(Math.sin(a))*o.h)/2,h:(Math.abs(Math.sin(a))*o.w+Math.abs(Math.cos(a))*o.h)/2});
 
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required />
+/* ---------- people: one sheet for every carrier, eight steps, arms down and arms up ---------- */
+const LOOKS=[];for(let i=0;i<30;i++)LOOKS.push(mk({c:i%6,hc:(i+2+(i/6|0))%6,h:[0,1,2,4,7,0,1,2,5,0][i%10]}));
+const PO=[];for(const up of [0,1])for(let i=0;i<8;i++)PO.push({walk:i*Math.PI/4,lx:.8,dir:1,up});
+const P_JUMP=PO.push({up:1,wow:1,walk:.9})-1,P_SAD=PO.push({sad:1})-1,P_LOOK=PO.push({up:.9,ly:-1.4})-1;
+let AT=null,PH=56;
+function buildAtlas(){PH=innerWidth<600?42:innerWidth<1000?50:58;const dpr=DPR(),s=PH/42*dpr,cw=Math.ceil(40*s),ch=Math.ceil(65*s),cv=document.createElement('canvas');cv.width=cw*PO.length;cv.height=ch*LOOKS.length;const c=cv.getContext('2d');
+  LOOKS.forEach((g,r)=>PO.forEach((p,i)=>{c.setTransform(s,0,0,s,cw*i+cw/2,ch*r+60*s);person(c,g,p)}));AT={cv,cw,ch,ox:cw/2,oy:60*s}}
+function put(c,dpr,look,pose,x,y,flip,sq=0,rot=0,k=1){const a=AT;c.setTransform((flip?-1:1)*(1+sq*.45)*k,0,0,(1-sq)*k,x*dpr,y*dpr);if(rot)c.rotate(rot);c.drawImage(a.cv,a.cw*pose,a.ch*look,a.cw,a.ch,-a.ox,-a.oy,a.cw,a.ch);c.setTransform(1,0,0,1,0,0)}
+const looksFor=ban=>LOOKS.map((g,i)=>i).filter(i=>!ban.includes(LOOKS[i].c));
 
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required />
+/* ---------- confetti ---------- */
+const CC=['#ff5230','#fff','#5a2fe6','#ff7fbb','#14b06c','#2fa8ff','#ffc81f'];
+class Bits{constructor(){this.a=[]}
+  burst(x,y,n,pw=1){if(RM)return;for(let i=0;i<n;i++){const an=R(-Math.PI*.95,-Math.PI*.05),v=R(160,520)*pw;this.a.push({x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,r:R(TAU),vr:R(-9,9),c:pick(CC),l:R(1,2),w:R(6,11)})}}
+  draw(c,dpr,dt){for(const b of this.a){b.vy+=620*dt;b.vx*=1-1.4*dt;b.vy*=1-1.1*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.r+=b.vr*dt;b.l-=dt;c.setTransform(dpr*Math.cos(b.r),dpr*Math.sin(b.r),-dpr*Math.sin(b.r)*.6,dpr*Math.cos(b.r)*.6,b.x*dpr,b.y*dpr);c.globalAlpha=clamp(b.l*3,0,1);c.fillStyle=b.c;c.fillRect(-b.w/2,-b.w/4,b.w,b.w/2)}c.globalAlpha=1;c.setTransform(1,0,0,1,0,0);this.a=this.a.filter(b=>b.l>0)}}
 
-          <label for="message">Message</label>
-          <textarea id="message" name="message" required></textarea>
+/* ---------- a team: some people and the thing they are carrying ---------- */
+class Team{
+  constructor(k,size,G,dir,looks){this.k=k;this.dir=dir;this.G=G;this.v=0;const [vw,vh]=T[k].vb,z=size/Math.max(vw,vh);
+    this.o={k,w:vw*z,h:vh*z,x:0,y:0,vx:0,vy:0,a:REST[k],va:0,sq:0,vs:0};this.state='carry';this.x=0;this.tm=0;
+    const hw=half(this.o,REST[k]).w;this.hw=hw;const gap=PH*.6,n=Math.max(3,Math.round(hw*(k==='column'?1.6:1.85)/gap));this.p=[];
+    for(let r=0;r<3;r++)for(let i=0;i<n-(r===1?1:0);i++)this.p.push({dx:(i-(n-(r===1?1:0)-1)/2)*gap+R(-3,3),r,l:pick(looks),x:0,z:0,vz:0,ph:R(-.5,.5)+(i%2)*Math.PI,sq:0,lag:R(.75,1.2),f:dir<0});this.w=n*gap}
+  hand(){return this.G-PH*1.02}
+  restY(){return this.hand()-half(this.o,REST[this.k]).h*.955}
+  snap(x){this.x=x;this.v=0;this.o.x=x;this.o.y=this.restY();this.o.a=REST[this.k];for(const p of this.p)p.x=x+p.dx}
+  grab(){this.state='held';for(const p of this.p)p.j=R(.02,.35)}
+  toss(vx,vy){const o=this.o;this.state='air';o.vx=vx;o.vy=vy;o.va=clamp(vx*.004,-5,5)+R(-.6,.6);this.n=0}
+  /* tx: where the team wants to be. W: walls. */
+  step(dt,t,tx,W,bits,idle){const o=this.o,h=half(o);let cx=this.x;
+    if(this.state==='carry'){const nx=lerp(this.x,tx,1-Math.exp(-dt*(this.back?2.4:7)));this.v=(nx-this.x)/dt;if(this.back&&Math.abs(tx-this.x)<4)this.back=0;this.x=cx=nx;
+      const bob=idle?Math.sin(t*5.2+this.G)*2.2:0,ry=this.restY()+bob;o.vx+=((this.x-o.x)*240-o.vx*21)*dt;o.vy+=((ry-o.y)*230-o.vy*15)*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;
+      const ra=REST[this.k]+(idle?Math.sin(t*2.6+this.G)*.022:0)-clamp(this.v*.00022,-.14,.14);let da=(ra-o.a)%TAU;if(da>Math.PI)da-=TAU;if(da<-Math.PI)da+=TAU;o.va+=(da*95-o.va*12)*dt;o.a+=o.va*dt}
+    else if(this.state==='held'){cx=clamp(o.x,this.w/2,W-this.w/2);o.va+=((clamp((this.hx-o.x)*.012,-.5,.5)+REST[this.k]-o.a)*70-o.va*9)*dt;o.a+=o.va*dt;const px=o.x,py=o.y;o.x=lerp(o.x,this.hx,1-Math.exp(-dt*26));o.y=lerp(o.y,this.hy,1-Math.exp(-dt*26));o.vx=lerp(o.vx,(o.x-px)/dt,.35);o.vy=lerp(o.vy,(o.y-py)/dt,.35)}
+    else if(this.state==='air'){const g=1500;o.vy+=g*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.a+=o.va*dt;if(o.x<h.w&&o.vx<0){o.x=h.w;o.vx*=-.6;o.va*=-.7}if(o.x>W-h.w&&o.vx>0){o.x=W-h.w;o.vx*=-.6;o.va*=-.7}if(o.y<h.h&&o.vy<0){o.vy*=-.3}
+      const dist=Math.max(0,this.hand()-h.h-o.y),tt=(-o.vy+Math.sqrt(Math.max(0,o.vy*o.vy+2*g*dist)))/g;let lx=o.x+o.vx*tt;if(lx<h.w)lx=2*h.w-lx;if(lx>W-h.w)lx=2*(W-h.w)-lx;cx=clamp(lx,this.w/2,W-this.w/2);
+      if(o.vy>0&&o.y+h.h*.94>=this.hand()&&o.y+h.h*.94<this.G){const near=this.p.filter(p=>Math.abs(p.x-o.x)<h.w+10);if(near.length>=3){const hit=o.vy;for(const p of near){p.sq=clamp(hit/2600,.08,.38);p.vz=0;p.z=0}o.sq=clamp(hit/6000,0,.16);this.n++;o.y=this.hand()-h.h*.94;o.vy=-hit*.34;o.vx*=.5;o.va=o.va*.3;if(this.n===1&&hit>500)bits.burst(o.x,this.hand(),Math.min(26,hit/45|0));if(hit<330){this.state='carry';this.x=o.x;this.back=1;cx=this.x}}}
+      if(o.y+h.h*.94>=this.G){o.y=this.G-h.h*.94;o.sq=.14;if(o.vy<260){this.state='down';this.tm=.55;o.vx=o.vy=o.va=0}else{o.vy*=-.35;o.vx*=.55;o.va*=.4}}}
+    else{this.tm-=dt;cx=o.x;const ra=REST[this.k];let da=(ra-o.a)%TAU;if(da>Math.PI)da-=TAU;if(da<-Math.PI)da+=TAU;o.a+=da*Math.min(1,dt*7);if(this.tm<0){this.state='carry';this.x=o.x;this.back=1;o.vy=0}}
+    o.vs+=(-o.sq*420-o.vs*15)*dt;o.sq+=o.vs*dt;
+    const free=this.state!=='carry';
+    for(const p of this.p){const gx=cx+p.dx*(free?.86:1),d=gx-p.x;let mv;if(free){mv=clamp(d*9,-640*p.lag,640*p.lag);p.x+=mv*dt}else{const nx=lerp(p.x,gx,1-Math.exp(-dt*16*p.lag));mv=(nx-p.x)/dt;p.x=nx}
+      p.mv=mv;p.ph+=Math.min(24,Math.abs(mv)/(PH*.15)+(idle&&!free?5.2:0))*dt;if(Math.abs(mv)>30)p.f=mv<0;else if(!free)p.f=this.dir<0;
+      p.sq=Math.max(0,p.sq-dt*1.9*(.2+p.sq*2));if(this.state==='held'&&p.z<=0){p.j-=dt;if(p.j<0){p.vz=R(190,330)*PH/56;p.z=.1;p.j=R(.05,.5)}}if(p.z>0){p.vz-=1000*dt*PH/56;p.z=Math.max(0,p.z+p.vz*dt)}}
+  }
+  draw(c,dpr){const o=this.o,G=this.G,h=half(o),hang=Math.max(0,G-(o.y+h.h));c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='rgba(0,0,0,'+clamp(.34-hang/1500,.08,.34)+')';c.beginPath();c.ellipse(o.x,G-PH*.12,h.w*.95,PH*.26,0,0,TAU);c.fill();c.setTransform(1,0,0,1,0,0);
+    const down=this.state==='down',row=r=>{for(const p of this.p)if(p.r===r){let pose;if(p.z>0)pose=P_JUMP;else if(this.state==='held')pose=P_LOOK;else if(down&&this.tm>.2)pose=P_SAD;else pose=((Math.floor(p.ph/(Math.PI/4))%8)+8)%8+(down?0:8);put(c,dpr,p.l,pose,p.x,G-(2-r)*PH*.2-p.z,p.f,p.sq,clamp((p.mv||0)*.00022,-.16,.16)*(p.f?-1:1))}};
+    row(0);if(!down)row(1);drawObj(c,dpr,o);if(down)row(1);row(2)}
+  hit(x,y,pad=0){const o=this.o,h=half(o);return Math.abs(x-o.x)<h.w+pad&&Math.abs(y-o.y)<h.h+pad}
+}
 
-          <button type="submit" class="btn">Send message</button>
-        </form>
-      </div>
-    </section>
-  </main>
+/* ---------- specials: drum major, drummers, flag, banner ---------- */
+const S=()=>PH/42;
+function solo(c,dpr,g,p,x,y,flip,fn){const s=S();c.setTransform((flip?-1:1)*s*dpr,0,0,s*dpr,x*dpr,y*dpr);c.lineCap='round';if(fn&&fn.back)fn.back(c);person(c,g,p);if(fn&&fn.front)fn.front(c);c.setTransform(1,0,0,1,0,0)}
+const MAJ=mk({c:0,hc:1,h:0,s:1,hood:false,f:0,p:0}),DR1=mk({c:3,h:2,hc:4}),DR2=mk({c:5,h:1,hc:0}),FLG=mk({c:2,h:1,hc:3}),RUN=[mk({c:4,h:5,hc:3,n:3}),mk({c:5,h:2,hc:0,n:2}),mk({c:2,h:3,hc:0,n:4})];
+const shako={front:c=>{c.fillStyle='#fff';c.beginPath();c.roundRect(-9.5,-59,19,21,3);c.fill();c.fillStyle=COL[1];c.fillRect(-9.5,-43,19,3.4);c.beginPath();c.arc(1,-51,3.2,0,TAU);c.fill();c.fillStyle=INK;c.beginPath();c.ellipse(3,-38,11.5,2.3,.06,0,TAU);c.fill();c.fillStyle=COL[0];c.beginPath();c.ellipse(0,-65,3.6,8,0,0,TAU);c.fill()}};
+function major(c,dpr,x,y,t){const w=t*5.2;solo(c,dpr,MAJ,{walk:w,up:.72,lx:1,dir:1},x,y,false,{front:cc=>{shako.front(cc);const a=t*7;cc.save();cc.translate(13,-37);cc.rotate(a);cc.strokeStyle='#fff';cc.lineWidth=2.6;cc.beginPath();cc.moveTo(-19,0);cc.lineTo(17,0);cc.stroke();cc.fillStyle=COL[3];cc.beginPath();cc.arc(19,0,4.2,0,TAU);cc.fill();cc.restore()}})}
+function drummer(c,dpr,g,x,y,t,o,col){const w=t*5.2+o,b=Math.sin(t*10.4+o);solo(c,dpr,g,{walk:w,lx:.8,dir:1},x,y,false,{front:cc=>{cc.fillStyle='#fff';cc.beginPath();cc.roundRect(-5,-18,24,15,2);cc.fill();cc.strokeStyle=col;cc.lineWidth=1.8;cc.beginPath();cc.moveTo(-4,-16);cc.lineTo(1,-5);cc.lineTo(7,-16);cc.lineTo(13,-5);cc.lineTo(18,-16);cc.stroke();cc.fillStyle=col;cc.beginPath();cc.roundRect(-6.5,-20,27,4,2);cc.roundRect(-6.5,-5,27,4,2);cc.fill();cc.strokeStyle='#fff';cc.lineWidth=2;for(const s of[-1,1]){const l=s*b>0?-6:0;cc.beginPath();cc.moveTo(s<0?-9:23,-25+l);cc.lineTo(s<0?1:13,-20.5+l*.3);cc.stroke();cc.fillStyle='#fff';cc.beginPath();cc.arc(s<0?-9:23,-25+l,2.4,0,TAU);cc.fill()}}})}
+/* cloth between two poles, with the course number on it */
+function banner(c,dpr,x,y,w,h,t,b,g1,g2,ph,flip){const s=S(),top=y-PH*1.12-h;c.setTransform(dpr,0,0,dpr,0,0);
+  for(const sx of[-1,1]){c.strokeStyle='#fff';c.lineWidth=5*s;c.lineCap='round';c.beginPath();c.moveTo(x+sx*w/2,y-PH*.35);c.lineTo(x+sx*w/2,top-12);c.stroke();c.fillStyle=COL[1];c.beginPath();c.arc(x+sx*w/2,top-14,5.5*s,0,TAU);c.fill()}
+  const wv=i=>Math.sin(t*2.8+i*1.7+x*.004)*(RM?0:5);c.fillStyle=b.c;c.beginPath();c.moveTo(x-w/2,top);c.bezierCurveTo(x-w/6,top+7+wv(0),x+w/6,top+7+wv(1),x+w/2,top);c.lineTo(x+w/2,top+h);c.bezierCurveTo(x+w/6,top+h+7+wv(1),x-w/6,top+h+7+wv(0),x-w/2,top+h);c.closePath();c.fill();
+  c.fillStyle=b.t;c.textAlign='center';c.save();c.translate(x,top+(wv(0)+wv(1))*.35+5);
+  const f='"Epilogue",Arial,sans-serif';if(b.big){c.font=`900 ${h*.47}px ${f}`;c.letterSpacing=(-h*.03)+'px';c.fillText(b.big,0,h*.47);c.letterSpacing='0px';let q=Math.max(12.5,h*.105);c.font=`700 ${q}px ${f}`;const mw=Math.max(...b.l.map(l=>c.measureText(l).width));if(mw>w-26)c.font=`700 ${q*(w-26)/mw}px ${f}`;b.l.forEach((l,i)=>c.fillText(l,0,h*(b.l.length>1?.66:.72)+i*Math.max(15.5,h*.128)))}
+  else{const z=b.l.length>1?.36:.5;c.font=`900 ${h*z}px ${f}`;c.letterSpacing=(-h*.018)+'px';b.l.forEach((l,i)=>c.fillText(l,0,h*(b.l.length>1?.42:.66)+i*h*.36));c.letterSpacing='0px'}
+  c.restore();c.setTransform(1,0,0,1,0,0);
+  put(c,dpr,g1,((Math.floor(ph/(Math.PI/4))%8)+8)%8+8,x-w/2,y,flip);put(c,dpr,g2,((Math.floor(ph/(Math.PI/4)+4)%8)+8)%8+8,x+w/2,y,flip)}
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>&copy; 2026 Christopher Rego</p>
-      <a href="#home">Back to top</a>
-    </div>
-  </footer>
+/* ---------- a show: one canvas per band ---------- */
+const shows=[];
+class Show{
+  constructor(sec,setup){this.sec=sec;this.cv=document.createElement('canvas');this.cv.setAttribute('aria-hidden','true');sec.insertBefore(this.cv,sec.firstChild);this.c=this.cv.getContext('2d');this.bits=new Bits;this.el=sec;this.setup=setup;this.held=null;this.layout();shows.push(this);add(this);
+    grabbable(sec,{skip:e=>!!e.target.closest('a,button,input,textarea,label,dialog')||!this.at(this.loc(e)),
+      down:p=>{const m=this.at(this.off(p));if(!m)return false;const q=this.off(p);this.held=m;m.gx=m.o.x-q.x;m.gy=m.o.y-q.y;m.hx=m.o.x;m.hy=m.o.y;m.grab();document.documentElement.classList.add('grabbing');return true},
+      move:p=>{const q=this.off(p),m=this.held,h=half(m.o);m.hx=clamp(q.x+m.gx,h.w*.5,this.W-h.w*.5);m.hy=clamp(q.y+m.gy,h.h*.6,m.G-h.h)},
+      up:()=>{const m=this.held;this.held=null;document.documentElement.classList.remove('grabbing');m.toss(clamp(m.o.vx,-1300,1300),clamp(m.o.vy,-1250,1100))},
+      tap:p=>{const m=this.at(this.off(p));if(m)openFact(m.k)}});
+    sec.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')sec.classList.toggle('can',!!this.at(this.loc(e)))})}
+  loc(e){const r=this.sec.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+  off(p){return p}
+  at(p){return this.teams.slice().reverse().find(m=>m.hit(p.x,p.y))}
+  layout(){this.W=this.sec.clientWidth;this.H=this.sec.clientHeight;const d=this.dpr=Math.min(DPR(),this.W*this.H>2.2e6?1.5:2);this.cv.width=this.W*d;this.cv.height=this.H*d;this.cv.style.cssText=`width:${this.W}px;height:${this.H}px`;this.teams=[];this.setup(this)}
+  tick(dt,t){const c=this.c;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,this.cv.width,this.cv.height);const tt=RM?0:t;this.pre&&this.pre(dt,tt);this.run(dt,tt);this.bits.draw(c,this.dpr,dt);const up=this.teams.some(m=>m.state==='air'||m.state==='held');if(up!==this.up){this.up=up;this.cv.style.zIndex=up?3:''}}
+}
 
-  <div id="toast" class="toast" aria-live="polite"></div>
-  <script src="script.js"></script>
+/* ---------- hero: the whole procession, on a loop ---------- */
+const HB=[{c:'#fff',t:INK,l:['Make way']}];
+function hero(sh){const G=sh.H-24,W=sh.W,r=id('route').getBoundingClientRect(),room=r.height-24-PH*1.05,size=clamp(room*.92,120,330),looks=looksFor([1]);
+  const seq=['book','brain','ballot','column','faders','snake','cup','hammer','apron','hanzi','dice','bubble','gavel'];let x=0;sh.lead=[];const gap=W<600?16:34;
+  const it=[{t:'major',w:PH*1.5},{t:'drum',w:PH*3.3}];const bw=W<600?160:270;it.push({t:'ban',w:bw+PH});seq.forEach((k,i)=>{const m=new Team(k,size*(k==='column'||k==='book'||k==='brain'?1:.88),G,1,looks);it.push({t:'team',m,w:Math.max(m.w,m.hw*2)+gap})});it.push({t:'run',w:PH*7});
+  for(const i of it){i.b=-x-i.w/2;x+=i.w}sh.L=x;sh.it=it;sh.teams=it.filter(i=>i.m).map(i=>i.m);if(sh.off0===undefined)sh.off0=W<1100?W*.6-it.find(i=>i.m).b:W*.97;sh.bw=bw;sh.fresh=1;
+  sh.run=(dt,t)=>{const c=sh.c,d=sh.dpr;if(!sh.held)sh.off0+=RM?0:dt*(W<600?26:40);const L=sh.L,wrap=b=>{let v=(b+sh.off0)%L;if(v<0)v+=L;return v>W+size*1.2?v-L:v};
+    for(const i of sh.it){const nx=wrap(i.b);const out=nx<-i.w||nx>W+i.w;if(i.m){const m=i.m;if(sh.fresh||(m.state==='carry'&&!m.back&&Math.abs(nx-m.x)>L/2))m.snap(nx);if(out&&m.state==='carry'){m.x=nx;m.gone=1;continue}if(m.gone){m.snap(nx);m.gone=0}m.step(dt,t,nx,W,sh.bits,!RM)}else i.x=nx}
+    sh.fresh=0;
+    for(const i of sh.it){if(i.x===undefined||i.x<-i.w||i.x>W+i.w)continue;const y=G-PH*.08;
+      if(i.t==='major')major(c,d,i.x,y,t);if(i.t==='drum'){drummer(c,d,DR1,i.x-PH*.9,y-4,t,0,COL[0]);drummer(c,d,DR2,i.x+PH*.6,y+3,t,2.2,COL[3])}
+      if(i.t==='ban')banner(c,d,i.x,y,sh.bw,sh.bw*.36,t,HB[0],looks[2],looks[9],t*5.2,false);
+      if(i.t==='run')RUN.forEach((g,n)=>{const wob=RM?0:Math.sin(t*.7+n*2)*PH*1.3;solo(c,d,g,{walk:t*(13+n),lx:1,dir:1,hold:'books',wow:1},i.x+(n-1)*PH*1.4+wob,y+(n%2)*6,false)})}
+    const ord=sh.teams.filter(m=>!m.gone).sort((a,b)=>(a.state!=='carry')-(b.state!=='carry'));for(const m of ord)m.draw(c,d)}
+}
+
+/* ---------- a band with slots ---------- */
+const BAN={about:[3],osu:[0],lib:[5],jobs:[4],skills:[3],contact:[1],courses:[2]};
+function slots(name){return sh=>{const R0=sh.sec.getBoundingClientRect(),looks=looksFor(BAN[name]);sh.sl=[...sh.sec.querySelectorAll('.slot')].map(el=>{const r=el.getBoundingClientRect(),k=el.dataset.o,dir=el.dataset.from==='l'?1:-1,G=r.bottom-R0.top-6,[vw,vh]=T[k].vb,lay=half({w:vw,h:vh,a:REST[k]}),z=Math.min(r.width*.94/(lay.w*2),(r.height-PH*1.2)/(lay.h*2)),m=new Team(k,Math.max(vw,vh)*z,G,dir,looks);
+      const s={el,m,rest:r.left-R0.left+r.width/2,dir};return s});sh.teams=sh.sl.map(s=>s.m);sh.fresh=1;sh.st=[...new Set(sh.teams.map(m=>Math.round(m.G)))].filter(g=>sh.H-g>40);sh.col=getComputedStyle(sh.sec).getPropertyValue('--b').trim();if(sh.col.startsWith('var'))sh.col=getComputedStyle(document.documentElement).getPropertyValue(sh.col.slice(4,-1)).trim();
+    /* the tail of the parade, on the street behind the float */
+    const tail=['about','osu','lib','skills','contact'].includes(name);sh.walk=[];if(tail){const n=Math.ceil(sh.W/(PH*2.1))+2;for(let i=0;i<n;i++)sh.walk.push({x:i*PH*2.1+R(-10,10),l:pick(looks),f:i%4===1,ph:R(TAU),c:pick(CC.filter((c,q)=>q!==2))});sh.span=n*PH*2.1}
+    sh.run=(dt,t)=>{const c=sh.c,d=sh.dpr,vh=innerHeight,top=sh.sec.getBoundingClientRect().top,dir=sh.sl[0].dir;
+      for(const y of sh.st){c.setTransform(d,0,0,d,0,0);c.fillStyle=sh.col;c.fillRect(0,y-PH*.55,sh.W,PH*.55+14);c.setTransform(1,0,0,1,0,0)}
+      const g=sh.H-14;for(const w of sh.walk){let x=((w.x+dir*(t*16-top*.55))%sh.span+sh.span)%sh.span-PH;const v=Math.abs(top-(sh.pt??top))*.55;w.ph+=(RM?0:3.4*dt)+v/(PH*.15)*.5;
+        if(w.f){const s=S();c.setTransform(d,0,0,d,0,0);c.strokeStyle='#fff';c.lineWidth=3*s;c.lineCap='round';c.beginPath();c.moveTo(x+dir*9*s,g-PH*.4);c.lineTo(x+dir*9*s,g-PH*1.9);c.stroke();c.fillStyle=w.c;const wv=RM?0:Math.sin(t*5+w.x)*4;c.beginPath();c.moveTo(x+dir*9*s,g-PH*1.9);c.quadraticCurveTo(x-dir*8*s,g-PH*1.85+wv,x-dir*26*s,g-PH*1.62+wv);c.quadraticCurveTo(x-dir*8*s,g-PH*1.45-wv*.4,x+dir*9*s,g-PH*1.38);c.fill();c.setTransform(1,0,0,1,0,0)}
+        put(c,d,w.l,((Math.floor(w.ph/(Math.PI/4))%8)+8)%8+(w.f?8:0),x,g-PH*.34,dir<0)}
+      sh.pt=top;
+      for(const s of sh.sl){const m=s.m,yb=top+m.G,q=(vh-yb+s.el.offsetHeight*.95)/(vh*.5),e=RM?1:ss(q),off=s.dir>0?-m.w*.7-m.hw:sh.W+m.w*.7+m.hw;const tx=lerp(off,s.rest,e);if(sh.fresh)m.snap(tx);m.step(dt,t,tx,sh.W,sh.bits,!RM);if(e>.995&&!s.hi){s.hi=1;if(name!=='jobs'&&name!=='skills')sh.bits.burst(s.rest,m.hand()-m.o.h*.6,16,.8)}if(e<.2)s.hi=0}
+      sh.fresh=0;for(const m of sh.teams.slice().sort((a,b)=>(a.state!=='carry')-(b.state!=='carry')))m.draw(c,d)}}}
+
+/* ---------- courses ---------- */
+const CO=[[0,'POLITSC',2110,'American Government: Culture & Behavior',['American Government:','Culture & Behavior']],[0,'PSYCH',2300,'Research Methods'],[0,'PSYCH',3375,'Stereotyping & Prejudice',['Stereotyping','& Prejudice']],
+[1,'PSYCH',3900,'Ruling the World'],[1,'HISTORY',3680,'Religion & Law in Comparative Perspective',['Religion & Law in','Comparative Perspective']],[1,'PSYCH',3325,'Introduction to Social Psychology',['Introduction to','Social Psychology']],
+[2,'PSYCH',2220,'Data Analysis in Psychology',['Data Analysis','in Psychology']],[2,'STAT',1450,'Introduction to Statistical Practice',['Introduction to','Statistical Practice']],[2,'PSYCH',3513,'Introduction to Cognitive Neuroscience',['Introduction to Cognitive','Neuroscience']],
+[3,'POLITSC',3170,'Political Psychology'],[3,'PSYCH',4444,'Science of Moral Understanding',['Science of Moral','Understanding']],[3,'PSYCH',5871,'Behavioral Game Theory',['Behavioral','Game Theory']],[3,'PSYCH',4520,'Social Psychology Lab',['Social Psychology','Lab']],[3,'PSYCH',4485,'Psychology & Law']];
+const BC=[['#ffc81f',INK],['#5a2fe6','#fff'],['#fff',INK],['#c9142f','#fff']];
+function lane(sh){const r=id('lane').getBoundingClientRect(),R0=sh.sec.getBoundingClientRect(),G=r.bottom-R0.top-14,h=Math.min(r.height-PH*1.5-14,190),w=h*1.42,gap=PH*1.15,lk=looksFor([2]),tot=CO.length*(w+gap);sh.ph=0;sh.x=null;const pr=CO.map((c,i)=>[lk[i*3%lk.length],lk[(i*5+4)%lk.length]]);
+  sh.run=(dt,t)=>{const top=sh.sec.getBoundingClientRect().top+G,q=clamp((innerHeight*1.02-top)/(innerHeight*.98-r.height*.4),0,1);const tx=lerp(sh.W*.12+w/2,sh.W-tot+w/2-gap*.2,q);if(sh.x===null)sh.x=tx;const nx=lerp(sh.x,tx,1-Math.exp(-dt*6));sh.ph+=Math.min(22*dt,Math.abs(nx-sh.x)/(PH*.15))+(RM?0:4*dt);sh.x=nx;
+    const c=sh.c;c.setTransform(sh.dpr,0,0,sh.dpr,0,0);c.fillStyle='#1fb872';c.fillRect(0,G-PH*.34,sh.W,PH*.34+14);c.setTransform(1,0,0,1,0,0);
+    CO.forEach((k,i)=>{const x=nx+i*(w+gap);if(x<-w||x>sh.W+w)return;banner(c,sh.dpr,x,G,w,h,t,{c:BC[k[0]][0],t:BC[k[0]][1],big:''+k[2],l:k[4]||[k[3]]},pr[i][0],pr[i][1],sh.ph+i,true)})}}
+
+/* ---------- facts ---------- */
+const sheet=id('sheet');
+function openFact(k){id('stitle').textContent=T[k].t;id('stext').textContent=T[k].p;id('sart').innerHTML=`<svg viewBox="0 0 ${T[k].vb.join(' ')}" width="${T[k].vb[0]}" height="${T[k].vb[1]}" aria-hidden="true"><use href="#${k}"/></svg>`;if(!sheet.open)sheet.showModal()}
+id('sclose').onclick=()=>sheet.close();sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
+document.querySelectorAll('.slot').forEach(el=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',T[el.dataset.o].name+': more about this');b.onclick=()=>openFact(el.dataset.o);el.append(b)});
+
+/* ---------- start ---------- */
+let H0;
+function boot(){buildAtlas();const q=s=>document.querySelector(s);H0=new Show(id('home'),hero);for(const n of ['about','osu','lib','jobs','skills','contact'])new Show(q('section.'+n),slots(n));new Show(q('.courses'),lane);
+  if(!RM)setTimeout(()=>H0.bits.burst(H0.W*.8,H0.H*.5,34,1.2),500);
+  let w=innerWidth,tm=0;const re=()=>{for(const k in cache)delete cache[k];buildAtlas();shows.forEach(s=>s.layout());kick()};addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;clearTimeout(tm);tm=setTimeout(re,150)});
+  new ResizeObserver(()=>{if(shows.some(s=>Math.abs(s.H-s.sec.clientHeight)>2)){clearTimeout(tm);tm=setTimeout(re,120)}}).observe(document.body)}
+id('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),st=id('status');b.disabled=true;b.textContent='Sending';st.textContent='';
+  try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw 0;f.reset();st.textContent='Message sent. Thanks for reaching out.';
+    const sh=shows.find(s=>s.sec.id==='contact');if(sh){const m=sh.teams[0];if(!RM&&m.state==='carry'&&Math.abs(m.o.x-sh.sl[0].rest)<60){m.toss(0,-760);m.o.va=0}sh.bits.burst(m.o.x,m.o.y,50,1.4)}}
+  catch(_){st.textContent='The message didn’t go through. Try again, or email contact@christopherrego.com.'}
+  b.disabled=false;b.textContent='Send message'});
+Promise.all([loadArt(),document.fonts.load('900 40px Epilogue').catch(()=>{}),document.fonts.load('700 16px Epilogue').catch(()=>{})]).then(boot);
+})();
+</script>
 </body>
 </html>
